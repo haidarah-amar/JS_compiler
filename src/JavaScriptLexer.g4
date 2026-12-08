@@ -1,4 +1,8 @@
 lexer grammar JavaScriptLexer;
+
+tokens{
+ REGEX_LITERAL
+}
 BREAK      : 'break';
 CASE       : 'case';
 CATCH      : 'catch';
@@ -9,7 +13,7 @@ DEBUGGER   : 'debugger';
 DEFAULT    : 'default';
 DELETE     : 'delete';
 DO         : 'do';
-ELSE       : 'else';
+ELSE       : 'else' -> pushMode(REGEX_ALLOWED_MODE);
 EXPORT     : 'export';
 EXTENDS    : 'extends';
 FINALLY    : 'finally';
@@ -20,11 +24,11 @@ IMPORT     : 'import';
 IN         : 'in';
 INSTANCEOF : 'instanceof';
 NEW        : 'new';
-RETURN     : 'return';
+RETURN     : 'return' -> pushMode(REGEX_ALLOWED_MODE);
 SUPER      : 'super';
 SWITCH     : 'switch';
 THIS       : 'this';
-THROW      : 'throw';
+THROW      : 'throw' -> pushMode(REGEX_ALLOWED_MODE);
 TRY        : 'try';
 TYPEOF     : 'typeof';
 VAR        : 'var';
@@ -55,6 +59,9 @@ UNTERMINATED_STRING
     : '"' (LINE_CONTINUATION | ESCAPE_SEQUENCE | ~["\\\r\n\u2028\u2029])*
     | '\'' (LINE_CONTINUATION | ESCAPE_SEQUENCE | ~['\\\r\n\u2028\u2029])*
     ;
+  TEMPLATE_START
+    : '`' -> pushMode(TEMPLATE_MODE)
+    ;
 
 IDENTIFIER
     : [a-zA-Z_$] [a-zA-Z0-9_$]*
@@ -78,32 +85,33 @@ AND       : '&&';
 OR        : '||';
 INCREMENT : '++';
 DECREMENT : '--';
-COLON : ':';
-QUESTION : '?';
+COLON : ':' -> pushMode(REGEX_ALLOWED_MODE);
+QUESTION : '?'-> pushMode(REGEX_ALLOWED_MODE);
 ASSIGN : '=' -> pushMode(REGEX_ALLOWED_MODE);
-PLUS_ASSIGN     : '+=';
-MINUS_ASSIGN    : '-=';
-MULT_ASSIGN     : '*=';
-DIV_ASSIGN      : '/=';
-MOD_ASSIGN      : '%=';
-ARROW           : '=>';
-PLUS        : '+';
-MINUS       : '-';
-MULTIPLY    : '*';
-DIVIDE      : '/';
-MODULUS     : '%';
+PLUS_ASSIGN     : '+=' -> pushMode(REGEX_ALLOWED_MODE);
+MINUS_ASSIGN    : '-='-> pushMode(REGEX_ALLOWED_MODE);
+MULT_ASSIGN     : '*=' -> pushMode(REGEX_ALLOWED_MODE);
+DIV_ASSIGN      : '/=' -> pushMode(REGEX_ALLOWED_MODE);
+MOD_ASSIGN      : '%=' -> pushMode(REGEX_ALLOWED_MODE);
+ARROW           : '=>'-> pushMode(REGEX_ALLOWED_MODE);
+PLUS        : '+' -> pushMode(REGEX_ALLOWED_MODE);
+MINUS       : '-'-> pushMode(REGEX_ALLOWED_MODE);
+POWER : '**' -> pushMode(REGEX_ALLOWED_MODE);
+MULTIPLY    : '*' -> pushMode(REGEX_ALLOWED_MODE);
+DIVIDE      : '/'-> pushMode(REGEX_ALLOWED_MODE);
+MODULUS     : '%' -> pushMode(REGEX_ALLOWED_MODE);
 LESS_THAN   : '<';
 GREATER_THAN: '>';
 NOT         : '!';
 
 LPAREN    : '(';
 RPAREN    : ')';
-LBRACE    : '{';
-RBRACE    : '}';
+LBRACE : '{' -> pushMode(DEFAULT_MODE);
+RBRACE : '}' -> popMode;
 LBRACKET  : '[';
 RBRACKET  : ']';
 SEMI      : ';';
-COMMA     : ',';
+COMMA     : ','-> pushMode(REGEX_ALLOWED_MODE);
 DOT       : '.';
 
 WS
@@ -115,9 +123,7 @@ ERRCHAR
     : .;
 
 
-REGEX_LITERAL
-    : '/' RegexFirstChar RegexChar* '/' RegexFlags
-    ;
+
 
 fragment RegexFirstChar
     : ~[/\\\r\n\u2028\u2029]
@@ -163,55 +169,103 @@ fragment ESCAPE_SEQUENCE
         : '0'
         | [1-9] [0-9]* ('_' [0-9]+)*
         ;
-        mode REGEX_ALLOWED_MODE;
 
-        REGEX_MODE_WS
-            : [ \t\r\n]+ -> skip
+   mode TEMPLATE_MODE;
+
+   TEMPLATE_END
+       : '`' -> popMode
+       ;
+
+   TEMPLATE_EXPRESSION_START
+       : '${' -> pushMode(DEFAULT_MODE)
+       ;
+
+   TEMPLATE_DOLLAR
+       : '$' -> type(TEMPLATE_TEXT)
+       ;
+
+   TEMPLATE_TEXT
+       : ~[`$]+
+       ;
+
+
+     mode REGEX_ALLOWED_MODE;
+
+      REGEX_MODE_WS
+       : [ \t\r\n]+ -> skip
+       ;
+
+       REGEX_MODE_MINUS
+           : '-' -> type(MINUS), popMode
+           ;
+
+      REGEX_MODE_LITERAL
+       : '/' RegexFirstChar RegexChar* '/' RegexFlags
+         -> type( REGEX_LITERAL ), popMode
+       ;
+       REGEX_MODE_HEX
+           : '0' [xX] HexNumbers BigInt?
+             -> type(HEX_NUMBERS), popMode
+           ;
+
+       REGEX_MODE_OCT
+           : '0' [oO] OctNumber BigInt?
+             -> type(OCT_NUMBERS), popMode
+           ;
+
+       REGEX_MODE_BIN
+           : '0' [bB] BinarNumber BigInt?
+             -> type(BINAR_NUMBERS), popMode
+           ;
+
+       REGEX_MODE_FLOAT
+           : (DecimalInteger '.' DecDigits? Exponent?
+             | '.' DecDigits Exponent?
+             | DecimalInteger Exponent)
+             -> type(FLOAT_NIMBERS), popMode
+           ;
+
+       REGEX_MODE_DEC
+           : DecimalInteger BigInt?
+             -> type(DEC_NUMBERS), popMode
+           ;
+       REGEX_MODE_TRUE
+           : 'true' -> type(TRUE), popMode
+           ;
+
+       REGEX_MODE_FALSE
+           : 'false' -> type(FALSE), popMode
+           ;
+
+       REGEX_MODE_NULL
+           : 'null' -> type(NULL), popMode
+           ;
+
+        REGEX_MODE_LPAREN
+            : '(' -> type(LPAREN), popMode
+            ;
+        REGEX_MODE_TEMPLATE_START
+            : '`' -> type(TEMPLATE_START), mode(TEMPLATE_MODE)
             ;
 
+       REGEX_MODE_IDENTIFIER
+           : [a-zA-Z_$] [a-zA-Z0-9_$]*
+             -> type(IDENTIFIER), popMode
+           ;
 
-        REGEX_MODE_LITERAL
-            : '/' RegexFirstChar RegexChar* '/' RegexFlags
-              -> type(REGEX_LITERAL), popMode
-            ;
+       REGEX_MODE_STRING
+           : (
+               '"' (LINE_CONTINUATION | ESCAPE_SEQUENCE | ~["\\\r\n\u2028\u2029])* '"'
+               | '\'' (LINE_CONTINUATION | ESCAPE_SEQUENCE | ~['\\\r\n\u2028\u2029])* '\''
+             )
+             -> type(STRING_LITERAL), popMode
+           ;
 
+       REGEX_MODE_UNTERMINATED_STRING
+           : (
+               '"' (LINE_CONTINUATION | ESCAPE_SEQUENCE | ~["\\\r\n\u2028\u2029])*
+               | '\'' (LINE_CONTINUATION | ESCAPE_SEQUENCE | ~['\\\r\n\u2028\u2029])*
+             )
+             -> type(UNTERMINATED_STRING), popMode
+           ;
 
-        REGEX_MODE_HEX
-            : '0' [xX] HexNumbers BigInt?
-              -> type(HEX_NUMBERS), popMode
-            ;
-
-        REGEX_MODE_OCT
-            : '0' [oO] OctNumber BigInt?
-              -> type(OCT_NUMBERS), popMode
-            ;
-
-        REGEX_MODE_BIN
-            : '0' [bB] BinarNumber BigInt?
-              -> type(BINAR_NUMBERS), popMode
-            ;
-
-        REGEX_MODE_FLOAT
-            : (DecimalInteger '.' DecDigits? Exponent?
-            | '.' DecDigits Exponent?
-            | DecimalInteger Exponent)
-              -> type(FLOAT_NIMBERS), popMode
-            ;
-
-        REGEX_MODE_DEC
-            : DecimalInteger BigInt?
-              -> type(DEC_NUMBERS), popMode
-            ;
-
-
-        REGEX_MODE_IDENTIFIER
-            : [a-zA-Z_$] [a-zA-Z0-9_$]*
-              -> type(IDENTIFIER), popMode
-            ;
-
-
-        REGEX_MODE_STRING
-            : ('"' (LINE_CONTINUATION | ESCAPE_SEQUENCE | ~["\\\r\n\u2028\u2029])* '"'
-            | '\'' (LINE_CONTINUATION | ESCAPE_SEQUENCE | ~['\\\r\n\u2028\u2029])* '\'')
-              -> type(STRING_LITERAL), popMode
-            ;

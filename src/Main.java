@@ -43,7 +43,7 @@ public class Main {
 
                 String flags = regexText.substring(lastSlash + 1);
 
-                // Check the next token for unsupported flags
+
                 Token next = lexer.nextToken();
 
                 boolean adjacent =
@@ -82,7 +82,7 @@ public class Main {
                     }
                 }
 
-                // u and v cannot be used together
+
                 if (flagError == null &&
                         flags.contains("u") &&
                         flags.contains("v")) {
