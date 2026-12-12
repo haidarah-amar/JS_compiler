@@ -2,6 +2,7 @@ import org.antlr.v4.runtime.*;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import org.antlr.v4.runtime.tree.ParseTree;
 
 public class Main {
 
@@ -16,6 +17,7 @@ public class Main {
         Token pendingToken = null;
 
         List<String> errors = new ArrayList<>();
+        List<Token> tokens = new ArrayList<>();
 
         System.out.println("--- Tokens Found ---");
 
@@ -31,6 +33,7 @@ public class Main {
             if (token.getType() == Token.EOF) {
                 break;
             }
+            tokens.add(token);
 
             int line = token.getLine();
             int column = token.getCharPositionInLine() + 1;
@@ -63,7 +66,7 @@ public class Main {
 
                 String flagError = null;
 
-                // Check unsupported flags
+
                 for (char flag : flags.toCharArray()) {
                     if ("dgimsuvy".indexOf(flag) == -1) {
                         flagError = "Unsupported regex flag: " + flag;
@@ -71,7 +74,7 @@ public class Main {
                     }
                 }
 
-                // Check duplicate flags
+
                 if (flagError == null) {
                     for (int i = 0; i < flags.length(); i++) {
                         if (flags.indexOf(flags.charAt(i)) != i) {
@@ -138,6 +141,41 @@ public class Main {
 
         for (String error : errors) {
             System.out.println(error);
+        }
+        System.out.println("\n--- Parse Trees ---");
+
+        List<Token> currentExpression = new ArrayList<>();
+        int treeNumber = 1;
+
+        for (Token currentToken : tokens) {
+
+            if (currentToken.getType() == JavaScriptLexer.SEMI) {
+
+                if (!currentExpression.isEmpty()) {
+
+                    ListTokenSource source =
+                            new ListTokenSource(currentExpression);
+
+                    CommonTokenStream stream =
+                            new CommonTokenStream(source);
+
+                    JavaScriptParser parser =
+                            new JavaScriptParser(stream);
+
+                    ParseTree tree = parser.expression();
+
+
+
+                    System.out.println("\n--- Parse Tree " + treeNumber + " ---");
+                    System.out.println(tree.toStringTree(parser));
+
+                    treeNumber++;
+                    currentExpression.clear();
+                }
+
+            } else {
+                currentExpression.add(currentToken);
+            }
         }
     }
 }

@@ -50,7 +50,7 @@ let regex7 = /abc/ii;
 let regex8 = /abc/uv;
 
 
-
+/*
 
 let a = foo + /abc/;
 let b = foo - /abs/;
@@ -96,3 +96,79 @@ let message = `Hello ${user}`;
 let message1 = `Result: ${foo({a: 10})}`;
 let price = `Price: $100`;
 let mes = `Hello ${Welcome ${user}}`;
+
+this.name + 5;
+-x;
+typeof student.name;
+student++;
+student--;
+
+a * b ** c;
+a + b * c;
+a - b - c;
+a / b / c;
+2  3  2;
+
+(a + b) / c;
+(a + b) * c;
+a * (b + c);
+((a + b));
+
+a < b;
+a > b;
+a <= b;
+a >= b;
+a == b;
+a != b;
+a === b;
+a !== b;
+
+a && b;
+a || b;
+a && b || c;
+a || b && c;
+
+a ? b : c;
+age >= 18 ? a : b;
+a ? b : c ? d : e;
+
+a = b;
+a = b = c;
+a += 5;
+a -= 2;
+a *= 3;
+a /= 2;
+a %= 4;
+
+foo + bar;
+foo + true;
+foo + null;
+foo + (bar);
+foo + ((bar));
+foo + (true);
+foo + (bar + 5);
+foo + (bar / 2);
+
+foo + /abc/;
+foo - /abc/;
+foo * /abc/;
+foo / /abc/;
+foo % /abc/;
+foo ** /abc/;
+
+foo++ / 2;
+foo++ / 3;
+
+foo += /abc/;
+foo -= /abc/;
+foo *= /xyz/;
+foo /= 2;
+foo %= /test/;
+
+a + b * c - d / e;
+a > b && c < d;
+!a && b || c;
+(a + b) * (c - d);
+a + b > c * d && x != y;
+
+*/

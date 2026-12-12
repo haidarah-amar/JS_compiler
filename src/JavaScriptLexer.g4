@@ -75,14 +75,14 @@ MULTI_LINE_COMMENT
     : '/*' .*? '*/'
     ;
 
-STRICT_EQ : '===';
-STRICT_NEQ: '!==';
-EQUAL     : '==';
-NOT_EQ    : '!=';
-LTE       : '<=';
-GTE       : '>=';
-AND       : '&&';
-OR        : '||';
+STRICT_EQ : '==='-> pushMode(REGEX_ALLOWED_MODE);
+STRICT_NEQ: '!=='-> pushMode(REGEX_ALLOWED_MODE);
+EQUAL     : '=='-> pushMode(REGEX_ALLOWED_MODE);
+NOT_EQ    : '!='-> pushMode(REGEX_ALLOWED_MODE);
+LTE       : '<='-> pushMode(REGEX_ALLOWED_MODE);
+GTE       : '>=' -> pushMode(REGEX_ALLOWED_MODE);
+AND       : '&&' -> pushMode(REGEX_ALLOWED_MODE);
+OR        : '||' -> pushMode(REGEX_ALLOWED_MODE);
 INCREMENT : '++';
 DECREMENT : '--';
 COLON : ':' -> pushMode(REGEX_ALLOWED_MODE);
@@ -100,12 +100,12 @@ POWER : '**' -> pushMode(REGEX_ALLOWED_MODE);
 MULTIPLY    : '*' -> pushMode(REGEX_ALLOWED_MODE);
 DIVIDE      : '/'-> pushMode(REGEX_ALLOWED_MODE);
 MODULUS     : '%' -> pushMode(REGEX_ALLOWED_MODE);
-LESS_THAN   : '<';
-GREATER_THAN: '>';
-NOT         : '!';
+LESS_THAN   : '<' -> pushMode(REGEX_ALLOWED_MODE);
+GREATER_THAN: '>'-> pushMode(REGEX_ALLOWED_MODE);
+NOT         : '!' -> pushMode(REGEX_ALLOWED_MODE);
 
-LPAREN    : '(';
-RPAREN    : ')';
+LPAREN    : '(' -> pushMode(REGEX_ALLOWED_MODE);
+RPAREN    : ')' ;
 LBRACE : '{' -> pushMode(DEFAULT_MODE);
 RBRACE : '}' -> popMode;
 LBRACKET  : '[';
@@ -194,6 +194,9 @@ fragment ESCAPE_SEQUENCE
       REGEX_MODE_WS
        : [ \t\r\n]+ -> skip
        ;
+          REGEX_MODE_POWER
+                  : '**' -> type(POWER), popMode
+                  ;
 
        REGEX_MODE_MINUS
            : '-' -> type(MINUS), popMode
