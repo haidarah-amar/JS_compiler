@@ -1,15 +1,13 @@
 import org.antlr.v4.runtime.*;
+import org.antlr.v4.runtime.tree.ParseTree;
+
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import org.antlr.v4.runtime.tree.ParseTree;
 
 public class Main {
-
     public static void main(String[] args) throws Exception {
-
-        CharStream input =
-                CharStreams.fromPath(Paths.get("src", "input.js"));
+        CharStream input = CharStreams.fromPath(Paths.get("src", "input.js"));
 
         JavaScriptLexer lexer = new JavaScriptLexer(input);
 
@@ -39,21 +37,17 @@ public class Main {
             int column = token.getCharPositionInLine() + 1;
 
             if (token.getType() == JavaScriptLexer.REGEX_LITERAL) {
-
                 String regexText = token.getText();
 
                 int lastSlash = regexText.lastIndexOf('/');
 
                 String flags = regexText.substring(lastSlash + 1);
 
-
                 Token next = lexer.nextToken();
 
-                boolean adjacent =
-                        next.getLine() == line &&
-                                next.getCharPositionInLine() ==
-                                        token.getCharPositionInLine()
-                                                + regexText.length();
+                boolean adjacent = next.getLine() == line &&
+                        next.getCharPositionInLine() == token.getCharPositionInLine()
+                                + regexText.length();
 
                 if (adjacent &&
                         next.getType() == JavaScriptLexer.IDENTIFIER) {
@@ -66,7 +60,6 @@ public class Main {
 
                 String flagError = null;
 
-
                 for (char flag : flags.toCharArray()) {
                     if ("dgimsuvy".indexOf(flag) == -1) {
                         flagError = "Unsupported regex flag: " + flag;
@@ -74,17 +67,14 @@ public class Main {
                     }
                 }
 
-
                 if (flagError == null) {
                     for (int i = 0; i < flags.length(); i++) {
                         if (flags.indexOf(flags.charAt(i)) != i) {
-                            flagError =
-                                    "Duplicate regex flag: " + flags.charAt(i);
+                            flagError = "Duplicate regex flag: " + flags.charAt(i);
                             break;
                         }
                     }
                 }
-
 
                 if (flagError == null &&
                         flags.contains("u") &&
@@ -97,8 +87,7 @@ public class Main {
 
                     errors.add(
                             "Error at " + line + ":" + column
-                                    + " [" + flagError + "]"
-                    );
+                                    + " [" + flagError + "]");
 
                 } else {
 
@@ -106,23 +95,20 @@ public class Main {
                             "Text: [" + regexText + "]"
                                     + " -> Type: REGEX_LITERAL"
                                     + " (Line: " + line
-                                    + ", Column: " + column + ")"
-                    );
+                                    + ", Column: " + column + ")");
                 }
 
             } else if (token.getType() == JavaScriptLexer.UNTERMINATED_STRING) {
 
                 errors.add(
                         "Error at " + line + ":" + column
-                                + " [Unterminated String: " + token.getText() + "]"
-                );
+                                + " [Unterminated String: " + token.getText() + "]");
 
             } else if (token.getType() == JavaScriptLexer.ERRCHAR) {
 
                 errors.add(
                         "Error at " + line + ":" + column
-                                + " [Unexpected character: " + token.getText() + "]"
-                );
+                                + " [Unexpected character: " + token.getText() + "]");
 
             } else {
 
@@ -132,8 +118,7 @@ public class Main {
                         "Text: [" + token.getText() + "]"
                                 + " -> Type: " + type
                                 + " (Line: " + line
-                                + ", Column: " + column + ")"
-                );
+                                + ", Column: " + column + ")");
             }
         }
 
@@ -142,40 +127,37 @@ public class Main {
         for (String error : errors) {
             System.out.println(error);
         }
-        System.out.println("\n--- Parse Trees ---");
 
-        List<Token> currentExpression = new ArrayList<>();
-        int treeNumber = 1;
+        System.out.println("\n--- Parse Tree ---");
+
+        // Create a separate token list for the parser
+        List<Token> parserTokens = new ArrayList<>();
 
         for (Token currentToken : tokens) {
 
-            if (currentToken.getType() == JavaScriptLexer.SEMI) {
+            int type = currentToken.getType();
 
-                if (!currentExpression.isEmpty()) {
+            // Ignore comments during parsing
+            if (type != JavaScriptLexer.SINGLE_LINE_COMMENT &&
+                    type != JavaScriptLexer.MULTI_LINE_COMMENT) {
 
-                    ListTokenSource source =
-                            new ListTokenSource(currentExpression);
-
-                    CommonTokenStream stream =
-                            new CommonTokenStream(source);
-
-                    JavaScriptParser parser =
-                            new JavaScriptParser(stream);
-
-                    ParseTree tree = parser.expression();
-
-
-
-                    System.out.println("\n--- Parse Tree " + treeNumber + " ---");
-                    System.out.println(tree.toStringTree(parser));
-
-                    treeNumber++;
-                    currentExpression.clear();
-                }
-
-            } else {
-                currentExpression.add(currentToken);
+                parserTokens.add(currentToken);
             }
         }
+
+        // Create one token stream for the entire program
+        ListTokenSource source = new ListTokenSource(parserTokens);
+
+        CommonTokenStream stream = new CommonTokenStream(source);
+
+        // Create the parser
+        JavaScriptParser parser = new JavaScriptParser(stream);
+
+        // Parse the entire program
+        ParseTree tree = parser.program();
+
+        // Print the parse tree
+        System.out.println(tree.toStringTree(parser));
+
     }
 }

@@ -1,5 +1,5 @@
 
-
+/*
 let name = "Reem";
 let n='reem';
 let a = 'It\'s a "beautiful" day';
@@ -14,7 +14,7 @@ let test = 10 & 20;
 /*
 let message3="";
 let message4='"';
-let test = 10 & 20; */
+let test = 10 & 20;
 let hex1=0xFF;
 let hex2=0x10;
 let oct1=Oo17;
@@ -44,13 +44,11 @@ let result = 10 / 2;
 let regex2 = /abc/gi;
 let regex3 = /[a-z]+/i;
 let regex4 = /\d+/g;
-let regex5 = /abc/z;
+// let regex5 = /abc/z;
 let regex6 = /abc/gg;
 let regex7 = /abc/ii;
 let regex8 = /abc/uv;
 
-
-/*
 
 let a = foo + /abc/;
 let b = foo - /abs/;
@@ -172,3 +170,665 @@ a > b && c < d;
 a + b > c * d && x != y;
 
 */
+
+/*
+// ==========================================
+// 1. Simple Function Declaration
+// ==========================================
+function greet(name) {
+    return name;
+}
+
+
+// ==========================================
+// 2. Multiple Parameters and Expressions
+// ==========================================
+function calculate(a, b, c) {
+    let result = a + b * c;
+    return result;
+}
+
+
+// ==========================================
+// 3. Recursive Function
+// ==========================================
+function factorial(n) {
+    return n * factorial(n - 1);
+}
+
+
+// ==========================================
+// 4. Nested Functions
+// ==========================================
+function outer(a) {
+    function middle(b) {
+        function inner(c) {
+            return a + b + c;
+        }
+        return inner(5);
+    }
+    return middle(10);
+}
+
+
+// ==========================================
+// 5. Anonymous Function
+// ==========================================
+let multiply = function(a, b) {
+    return a * b;
+};
+
+
+// ==========================================
+// 6. IIFE
+// ==========================================
+(function(message) {
+    let result = message;
+    return result;
+})("Hello");
+
+
+// ==========================================
+// 7. Higher-Order Function
+// ==========================================
+function execute(operation, a, b) {
+    return operation(a, b);
+}
+
+function add(x, y) {
+    return x + y;
+}
+
+let total = execute(add, 10, 20);
+
+
+// ==========================================
+// 8. Callback Function
+// ==========================================
+function processData(callback) {
+    let value = 100;
+    return callback(value);
+}
+
+let processed = processData(function(x) {
+    return x * 2;
+});
+
+
+// ==========================================
+// 9. Function Returning Another Function
+// ==========================================
+function createMultiplier(factor) {
+    return function(number) {
+        return number * factor;
+    };
+}
+
+let double = createMultiplier(2);
+let result = double(10);
+
+
+// ==========================================
+// 10. Async Function Declaration
+// ==========================================
+async function fetchData() {
+    let response = await getData();
+    let processed = await processData(response);
+    return processed;
+}
+
+
+// ==========================================
+// 11. Async Anonymous Function
+// ==========================================
+let loadData = async function(url) {
+    let response = await getData(url);
+    return response;
+};
+
+
+// ==========================================
+// 12. Generator Function
+// ==========================================
+function* generateNumbers() {
+    yield 1;
+    yield 2;
+    yield 3;
+    return 4;
+}
+
+
+// ==========================================
+// 13. Generator Delegation
+// ==========================================
+function* firstGenerator() {
+    yield 10;
+    yield 20;
+}
+
+function* secondGenerator() {
+    yield* firstGenerator();
+    yield 30;
+}
+
+
+// ==========================================
+// 14. Yield Assignment
+// ==========================================
+function* generator() {
+    let value = yield 100;
+    return value;
+}
+
+
+// ==========================================
+// 15. Member Access and Chained Function Calls
+// ==========================================
+function calculateResult(a, b) {
+    return calculator.operations.add(a, b);
+}
+
+let finalResult = calculateResult(5, 10);
+*/
+
+/*
+
+// ==========================================
+// 1. Deep Recursion + Nested Function Calls
+// ==========================================
+function calculateFactorial(n) {
+    function multiply(a, b) {
+        return a * b;
+    }
+
+    return n <= 1 ? 1 : multiply(n, calculateFactorial(n - 1));
+}
+
+
+// ==========================================
+// 2. Multiple Functions + Chained Calls
+// ==========================================
+function getCalculator() {
+    return calculator.operations.add;
+}
+
+function executeCalculation(a, b) {
+    return getCalculator()(a, b);
+}
+
+
+// ==========================================
+// 3. Function Returning Anonymous Function
+// ==========================================
+function createOperation(operator) {
+    return function(a, b) {
+        return operator(a, b);
+    };
+}
+
+function addition(x, y) {
+    return x + y;
+}
+
+let operation = createOperation(addition);
+let result = operation(10, 20);
+
+
+// ==========================================
+// 4. IIFE Returning Another Function
+// ==========================================
+let multiplier = (function(factor) {
+    return function(number) {
+        return number * factor;
+    };
+})(5);
+
+let answer = multiplier(10);
+
+
+// ==========================================
+// 5. Higher-Order Function with Nested Callback
+// ==========================================
+function process(operation, callback, value) {
+    let result = operation(value);
+    return callback(result);
+}
+
+let finalValue = process(
+    function(x) {
+        return x * 2;
+    },
+    function(x) {
+        return x + 10;
+    },
+    5
+);
+
+
+// ==========================================
+// 6. Complex Operator Precedence in Function
+// ==========================================
+function evaluate(a, b, c, d) {
+    let result = a + b * c - d / 2;
+    let condition = result > 10 && a != b || c == d;
+    return condition ? result ** 2 : result;
+}
+
+
+// ==========================================
+// 7. Chained Member Access and Function Calls
+// ==========================================
+function getResult(a, b) {
+    return system.engine.calculator.compute(a, b).value;
+}
+
+
+// ==========================================
+// 8. Async Function with Multiple Await Calls
+// ==========================================
+async function loadUserData(id) {
+    let user = await getUser(id);
+    let profile = await getProfile(user);
+    let settings = await getSettings(profile);
+
+    return settings;
+}
+
+
+// ==========================================
+// 9. Async Function with Anonymous Callback
+// ==========================================
+async function processAsync(value) {
+    let result = await calculate(value);
+
+    return await function(x) {
+        return x * 2;
+    }(result);
+}
+
+
+// ==========================================
+// 10. Async Anonymous Function Returning Function
+// ==========================================
+let asyncOperation = async function(value) {
+    let result = await getData(value);
+
+    return function(multiplier) {
+        return result * multiplier;
+    };
+};
+
+
+// ==========================================
+// 11. Generator with Nested Function
+// ==========================================
+function* generateValues(start) {
+    function nextValue(value) {
+        return value + 1;
+    }
+
+    yield start;
+    yield nextValue(start);
+    yield nextValue(nextValue(start));
+    return start;
+}
+
+
+// ==========================================
+// 12. Generator Delegation + Yield Assignment
+// ==========================================
+function* sourceGenerator() {
+    yield 10;
+    yield 20;
+}
+
+function* mainGenerator() {
+    let first = yield* sourceGenerator();
+    let second = yield 30;
+
+    return first + second;
+}
+
+
+// ==========================================
+// 13. Generator with Complex Expressions
+// ==========================================
+function* calculateValues(a, b) {
+    let result = a + b * 2;
+
+    yield result;
+    yield result ** 2;
+    yield result > 10 ? result : 0;
+
+    return result;
+}
+
+
+// ==========================================
+// 14. Multiple Nested Anonymous Functions
+// ==========================================
+let complex = function(a) {
+    return function(b) {
+        return function(c) {
+            return a + b * c;
+        };
+    };
+};
+
+let output = complex(2)(3)(4);
+
+
+// ==========================================
+// 15. Mixed Function Types
+// ==========================================
+function main(operation) {
+    let callback = function(value) {
+        return value * 2;
+    };
+
+    let result = operation(callback, 10);
+
+    return result > 10 ? result : 0;
+}
+
+async function run() {
+    let value = await getData();
+
+    return main(function(callback, number) {
+        return callback(number) + value;
+    });
+}
+*/
+
+/* =========================================
+   1. Deep Recursive Higher-Order Function
+========================================= */
+
+function createRecursiveOperation(operation) {
+    function recursive(n, accumulator) {
+        return n <= 0
+            ? accumulator
+            : recursive(n - 1, operation(accumulator, n));
+    }
+
+    return function(initial, count) {
+        return recursive(count, initial);
+    };
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+let factorialLike = createRecursiveOperation(multiply);
+let recursiveResult = factorialLike(1, 5);
+
+
+/* =========================================
+   2. Nested Closures + IIFE
+========================================= */
+
+let counter = (function(initial) {
+    let value = initial;
+
+    return function(step) {
+        return function() {
+            value = value + step;
+            return value;
+        };
+    };
+})(0);
+
+let increment = counter(2);
+let firstValue = increment();
+let secondValue = increment();
+
+
+/* =========================================
+   3. Complex Arrow Function Composition
+========================================= */
+
+let compose = (f, g) => (x) => f(g(x));
+
+let square = (x) => x * x;
+let incrementValue = (x) => x + 1;
+
+let composed = compose(square, incrementValue);
+let composedResult = composed(5);
+
+
+/* =========================================
+   4. Arrow Function with Block Body
+========================================= */
+
+let calculate = (a, b) => {
+    let sum = a + b;
+    let product = a * b;
+
+    return sum + product;
+};
+
+
+/* =========================================
+   5. Default and Rest Parameters
+========================================= */
+
+function configure(name = "Guest", ...options) {
+    return name;
+}
+
+
+/* =========================================
+   6. Spread Arguments
+========================================= */
+
+function sum(a, b, c) {
+    return a + b + c;
+}
+
+let numbers = [10, 20, 30];
+let total = sum(...numbers);
+
+
+/* =========================================
+   7. Async Higher-Order Function
+========================================= */
+
+async function executeAsync(operation, value) {
+    let result = await operation(value);
+    return result;
+}
+
+let asyncResult = executeAsync(async (x) => {
+    return x * 2;
+}, 100);
+
+
+/* =========================================
+   8. Async Arrow Function
+========================================= */
+
+let fetchUser = async (id) => {
+    let user = await getUser(id);
+    let profile = await getProfile(user);
+
+    return profile;
+};
+
+
+/* =========================================
+   9. Async IIFE
+========================================= */
+
+let startup = (async function() {
+    let config = await loadConfig();
+    let database = await connectDatabase(config);
+
+    return database;
+})();
+
+
+/* =========================================
+   10. Generator with Delegation and Recursion
+========================================= */
+
+function* recursiveGenerator(n) {
+    if (n <= 0) {
+        yield 0;
+        return;
+    }
+
+    yield n;
+    yield* recursiveGenerator(n - 1);
+}
+
+
+/* =========================================
+   11. Anonymous Generator Function
+========================================= */
+
+let generator = function* (start) {
+    yield start;
+    yield start + 1;
+    yield start + 2;
+};
+
+
+/* =========================================
+   12. Generator Returning a Function
+========================================= */
+
+function* createGenerator() {
+    let value = yield 10;
+
+    return function(multiplier) {
+        return value * multiplier;
+    };
+}
+
+
+/* =========================================
+   13. Deeply Chained Function Calls
+========================================= */
+
+let result = system
+    .getService()
+    .getEngine()
+    .calculate(10, 20)
+    .format()
+    .toString();
+
+
+/* =========================================
+   14. Callback with Multiple Nested Functions
+========================================= */
+
+function process(data, callback) {
+    function transform(value) {
+        return value * 2;
+    }
+
+    return callback(transform(data));
+}
+
+let processed = process(10, function(value) {
+    return function(multiplier) {
+        return value * multiplier;
+    }(5);
+});
+
+
+/* =========================================
+   15. Complex Operator Precedence
+========================================= */
+
+function evaluate(a, b, c, d) {
+    let result = a + b * c ** 2 - d / 2;
+
+    let condition =
+        result > 10 &&
+        a !== b ||
+        c === d;
+
+    return condition
+        ? result ** 2
+        : result / 2;
+}
+
+
+/* =========================================
+   16. Function with Conditional Expressions
+========================================= */
+
+function classify(value) {
+    return value > 100
+        ? value > 500
+            ? "High"
+            : "Medium"
+        : "Low";
+}
+
+
+/* =========================================
+   17. Nested Async + Callback + Closure
+========================================= */
+
+async function createProcessor(initialValue) {
+    let current = initialValue;
+
+    return async function(callback) {
+        let data = await getData();
+
+        current = callback(data, current);
+
+        return current;
+    };
+}
+
+
+/* =========================================
+   18. Arrow Function Returning Object
+========================================= */
+
+let createUser = (name, age) => ({
+    name: name,
+    age: age
+});
+
+
+/* =========================================
+   19. Function with Template Literal
+========================================= */
+
+function generateMessage(name, score) {
+    return `User ${name} achieved ${score}`;
+}
+
+
+/* =========================================
+   20. Ultimate Mixed Function Composition
+========================================= */
+
+async function main(initialValue) {
+    let transformer = (x) => x * 2;
+
+    let processor = async function(callback, value) {
+        let data = await getData(value);
+
+        return callback(data);
+    };
+
+    let generator = function*(value) {
+        yield value;
+        yield transformer(value);
+    };
+
+    let result = await processor(
+        transformer,
+        initialValue
+    );
+
+    return result > 100
+        ? [...generator(result)]
+        : result;
+}

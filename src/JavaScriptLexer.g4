@@ -35,7 +35,6 @@ VAR        : 'var';
 VOID       : 'void';
 WHILE      : 'while';
 WITH       : 'with';
-YIELD      : 'yield';
 LET        : 'let';
 
 TRUE  : 'true';
@@ -62,6 +61,12 @@ UNTERMINATED_STRING
   TEMPLATE_START
     : '`' -> pushMode(TEMPLATE_MODE)
     ;
+
+ASYNC : 'async';
+
+AWAIT : 'await' -> pushMode(REGEX_ALLOWED_MODE);
+
+YIELD : 'yield' -> pushMode(REGEX_ALLOWED_MODE);
 
 IDENTIFIER
     : [a-zA-Z_$] [a-zA-Z0-9_$]*
@@ -103,7 +108,7 @@ MODULUS     : '%' -> pushMode(REGEX_ALLOWED_MODE);
 LESS_THAN   : '<' -> pushMode(REGEX_ALLOWED_MODE);
 GREATER_THAN: '>'-> pushMode(REGEX_ALLOWED_MODE);
 NOT         : '!' -> pushMode(REGEX_ALLOWED_MODE);
-
+ELLIPSIS : '...';
 LPAREN    : '(' -> pushMode(REGEX_ALLOWED_MODE);
 RPAREN    : ')' ;
 LBRACE : '{' -> pushMode(DEFAULT_MODE);
@@ -113,6 +118,8 @@ RBRACKET  : ']';
 SEMI      : ';';
 COMMA     : ','-> pushMode(REGEX_ALLOWED_MODE);
 DOT       : '.';
+
+
 
 WS
     : [ \t\r\n]+ -> skip
@@ -244,11 +251,56 @@ fragment ESCAPE_SEQUENCE
            : 'null' -> type(NULL), popMode
            ;
 
+        REGEX_MODE_MULTIPLY
+            : '*' -> type(MULTIPLY), popMode
+            ;
+
+        REGEX_MODE_LBRACKET
+            : '[' -> type(LBRACKET), popMode
+            ;
+
         REGEX_MODE_LPAREN
             : '(' -> type(LPAREN), popMode
             ;
+
+        REGEX_MODE_RPAREN
+            : ')' -> type(RPAREN), popMode
+            ;
+
+        REGEX_MODE_LBRACE
+            : '{' -> type(LBRACE), popMode, pushMode(DEFAULT_MODE)
+            ;
+
         REGEX_MODE_TEMPLATE_START
             : '`' -> type(TEMPLATE_START), mode(TEMPLATE_MODE)
+            ;
+
+        REGEX_MODE_FUNCTION
+            : 'function' -> type(FUNCTION), popMode
+            ;
+
+        REGEX_MODE_ASYNC
+            : 'async' -> type(ASYNC), popMode
+            ;
+
+        REGEX_MODE_AWAIT
+            : 'await' -> type(AWAIT), popMode
+            ;
+
+        REGEX_MODE_SEMI
+            : ';' -> type(SEMI), popMode
+            ;
+
+        REGEX_MODE_YIELD
+            : 'yield' -> type(YIELD), popMode
+            ;
+
+        REGEX_MODE_TYPEOF
+            : 'typeof' -> type(TYPEOF), popMode
+            ;
+
+        REGEX_MODE_ELLIPSIS
+            : '...' -> type(ELLIPSIS), popMode
             ;
 
        REGEX_MODE_IDENTIFIER

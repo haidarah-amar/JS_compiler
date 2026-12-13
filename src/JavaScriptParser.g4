@@ -16,11 +16,21 @@ expression
     | NULL
     | STRING_LITERAL
     | REGEX_LITERAL
+    | functionExpression
+    | arrowFunction
+    | objectLiteral
+    | templateLiteral
+    | arrayLiteral
     | LPAREN expression RPAREN
 
     | expression DOT IDENTIFIER
     | expression LBRACKET expression RBRACKET
+    | expression LPAREN argumentList? RPAREN
 
+
+    | AWAIT expression
+    | YIELD MULTIPLY expression
+    | YIELD expression?
 
     | expression INCREMENT
     | expression DECREMENT
@@ -61,6 +71,88 @@ expression
    | <assoc=right> expression MOD_ASSIGN expression
    ;
 
+argumentList
+     : argument (COMMA argument)*
+     ;
+
+ argument
+     : ELLIPSIS? expression
+     ;
+
+functionDeclaration
+    : ASYNC? FUNCTION MULTIPLY? IDENTIFIER
+      LPAREN parameterList? RPAREN functionBody
+    ;
+functionExpression
+    : ASYNC? FUNCTION MULTIPLY? IDENTIFIER?
+      LPAREN parameterList? RPAREN functionBody
+    ;
+parameterList
+    : parameter (COMMA parameter)*
+    ;
+
+parameter
+    : ELLIPSIS? IDENTIFIER (ASSIGN expression)?
+    ;
+
+functionBody
+    : LBRACE functionBodyStatement* RBRACE
+    ;
+
+functionBodyStatement
+    : RETURN expression? SEMI
+    | variableDeclaration SEMI
+    | functionDeclaration
+    | ifStatement
+    | expression SEMI
+    ;
+
+ifStatement
+    : IF LPAREN expression RPAREN functionBody
+      (ELSE (functionBody | ifStatement))?
+    ;
+
+objectLiteral
+    : LBRACE propertyList? RBRACE
+    ;
+
+propertyList
+    : propertyDefinition (COMMA propertyDefinition)*
+    ;
+
+propertyDefinition
+    : IDENTIFIER COLON expression
+    | IDENTIFIER
+    ;
+
+templateLiteral
+    : TEMPLATE_START templatePart* TEMPLATE_END
+    ;
+
+templatePart
+    : TEMPLATE_TEXT
+    | TEMPLATE_EXPRESSION_START expression RBRACE
+    ;
+arrayLiteral
+    : LBRACKET argumentList? RBRACKET
+    ;
+
+arrowFunction
+    : ASYNC? (IDENTIFIER | LPAREN parameterList? RPAREN)
+      ARROW
+      (expression | functionBody)
+    ;
+
     program
-        :(expression SEMI)* EOF
+        : statement* EOF
+        ;
+
+    statement
+        : functionDeclaration
+        | variableDeclaration SEMI
+        | expression SEMI
+        ;
+
+    variableDeclaration
+        : LET IDENTIFIER (ASSIGN expression)?
         ;

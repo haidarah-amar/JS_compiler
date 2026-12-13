@@ -6,7 +6,7 @@
       <sourceFolder url="file://$MODULE_DIR$/gen" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
     </content>
-    <orderEntry type="jdk" jdkName="24" jdkType="JavaSDK" />
+    <orderEntry type="jdk" jdkName="openjdk-27" jdkType="JavaSDK" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" exported="" name="antlr.antlr4.runtime" level="project" />
   </component>
