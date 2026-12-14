@@ -832,3 +832,67 @@ async function main(initialValue) {
         ? [...generator(result)]
         : result;
 }
+//------------block--------------------
+// {
+//     let x = 10, y = 20;
+//     const z = 30;
+//     var w;
+// }
+//
+// let a = 1, b = 2;
+//
+// if (a < b) {
+//     a = a + 1;
+// } else if (a == b) {
+//     b = b + 1;
+// } else {
+//     a = 0;
+// }
+//
+// while (a < 5) {
+//     a++;
+// }
+//
+// do {
+//     b--;
+// } while (b > 0);
+//
+// for (let i = 0; i < 10; i++) {
+//     if (i == 3) {
+//         continue;
+//     }
+//     if (i == 7) {
+//         break;
+//     }
+// }
+//
+// for (j = 0; j < 3; j++) {
+//     j += 1;
+// }
+//
+// for (const key in obj) {
+//     let val = obj[key];
+// }
+//
+// for (let [k1, k2] of items) {
+//     let sum = k1 + k2;
+// }
+//
+// for (let {id, name} of users) {
+//     let label = name;
+// }
+//
+// for (item of list) {
+//     item;
+// }
+//
+// switch (a) {
+//     case 1:
+//         a = 10;
+//         break;
+//     case 2:
+//         a = 20;
+//     default:
+//         a = 0;
+//         break;
+// }

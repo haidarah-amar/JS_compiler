@@ -18,10 +18,11 @@ EXPORT     : 'export';
 EXTENDS    : 'extends';
 FINALLY    : 'finally';
 FOR        : 'for';
+IN:'in';
+OF:'of';
 FUNCTION   : 'function';
 IF         : 'if';
 IMPORT     : 'import';
-IN         : 'in';
 INSTANCEOF : 'instanceof';
 NEW        : 'new';
 RETURN     : 'return' -> pushMode(REGEX_ALLOWED_MODE);
@@ -73,11 +74,11 @@ IDENTIFIER
     ;
 
 SINGLE_LINE_COMMENT
-    : '//' ~[\r\n]*
+    : '//' ~[\r\n]* ->skip
     ;
 
 MULTI_LINE_COMMENT
-    : '/*' .*? '*/'
+    : '/*' .*? '*/' ->skip
     ;
 
 STRICT_EQ : '==='-> pushMode(REGEX_ALLOWED_MODE);
@@ -204,11 +205,30 @@ fragment ESCAPE_SEQUENCE
           REGEX_MODE_POWER
                   : '**' -> type(POWER), popMode
                   ;
+REGEX_MODE_LET
+       : 'let' -> type(LET), popMode
+       ;
 
+      REGEX_MODE_CONST
+       : 'const' -> type(CONST), popMode
+       ;
+
+      REGEX_MODE_VAR
+       : 'var' -> type(VAR), popMode
+       ;
+
+      REGEX_MODE_IF
+       : 'if' -> type(IF), popMode
+       ;
        REGEX_MODE_MINUS
            : '-' -> type(MINUS), popMode
            ;
-
+           REGEX_MODE_LBRACE
+               : '{' -> type(LBRACE), mode(DEFAULT_MODE)
+               ;
+REGEX_MODE_SEMI
+    : ';' -> type(SEMI), mode(DEFAULT_MODE)
+    ;
       REGEX_MODE_LITERAL
        : '/' RegexFirstChar RegexChar* '/' RegexFlags
          -> type( REGEX_LITERAL ), popMode

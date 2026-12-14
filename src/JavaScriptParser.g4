@@ -2,6 +2,114 @@ parser grammar JavaScriptParser;
 options {
   tokenVocab=JavaScriptLexer;
 }
+   program
+        : statement* EOF
+        ;
+        statement
+            : block
+            | variableDeclarationList SEMI?
+            | returnStatement
+            | expression SEMI?
+            | ifStatement
+            | whileStatement
+            | doWhileStatement
+            | forStatement
+            | switchStatement
+            | forInStatement
+            | forOfStatement
+            | breakStatement
+            | continueStatement|
+            functionDeclaration
+                    | variableDeclaration SEMI
+                    | expression SEMI
+                    |functionBody
+            ;
+            returnStatement
+                : RETURN expression? SEMI?
+                ;
+            block
+                : LBRACE statement* RBRACE
+                ;
+
+            ifStatement
+                : IF LPAREN expression RPAREN statement
+                  (ELSE IF LPAREN expression RPAREN statement)*
+                  (ELSE statement)?
+                ;
+
+            switchStatement
+                : SWITCH LPAREN expression RPAREN LBRACE caseClause* defaultClause? caseClause* RBRACE
+                ;
+
+            caseClause
+                : CASE expression COLON statement*
+                ;
+
+            defaultClause
+                : DEFAULT COLON statement*
+                ;
+
+            breakStatement
+                : BREAK IDENTIFIER? SEMI?
+                ;
+
+            continueStatement
+                : CONTINUE IDENTIFIER? SEMI?
+                ;
+
+            forStatement
+                : FOR LPAREN forInit? SEMI expression? SEMI expression? RPAREN statement
+                ;
+
+            forInStatement
+                : FOR LPAREN forBinding IN expression RPAREN statement
+                ;
+
+            forOfStatement
+                : FOR LPAREN forBinding OF expression RPAREN statement
+                ;
+
+
+
+            whileStatement
+                : WHILE LPAREN expression RPAREN statement
+                ;
+
+            doWhileStatement
+                : DO statement WHILE LPAREN expression RPAREN SEMI?
+                ;
+
+            forInit
+                : variableDeclarationList
+                | expression
+                ;
+
+            forBinding
+                : varModifier? (IDENTIFIER | arrayBinding | objectBinding)
+                | expression
+                ;
+
+            arrayBinding
+                : LBRACKET (IDENTIFIER (COMMA IDENTIFIER)*)? RBRACKET
+                ;
+
+            objectBinding
+                : LBRACE (IDENTIFIER (COMMA IDENTIFIER)*)? RBRACE
+                ;
+
+            varModifier
+                : VAR
+                | LET
+                | CONST
+                ;
+
+            variableDeclarationList
+                : varModifier variableDeclaration (COMMA variableDeclaration)*
+                ;
+
+            variableDeclaration
+                : IDENTIFIER (ASSIGN expression)?
+                ;
 expression
 
     : DEC_NUMBERS
@@ -38,6 +146,8 @@ expression
     | NOT expression
     | MINUS expression
     | TYPEOF expression
+    |PLUS expression
+
 
 
     | <assoc=right> expression POWER expression
@@ -107,10 +217,10 @@ functionBodyStatement
     | expression SEMI
     ;
 
-ifStatement
-    : IF LPAREN expression RPAREN functionBody
-      (ELSE (functionBody | ifStatement))?
-    ;
+//ifStatement
+//    : IF LPAREN expression RPAREN functionBody
+//      (ELSE (functionBody | ifStatement))?
+//    ;
 
 objectLiteral
     : LBRACE propertyList? RBRACE
@@ -142,17 +252,3 @@ arrowFunction
       ARROW
       (expression | functionBody)
     ;
-
-    program
-        : statement* EOF
-        ;
-
-    statement
-        : functionDeclaration
-        | variableDeclaration SEMI
-        | expression SEMI
-        ;
-
-    variableDeclaration
-        : LET IDENTIFIER (ASSIGN expression)?
-        ;
