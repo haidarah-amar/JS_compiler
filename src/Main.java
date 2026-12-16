@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.TerminalNode;
+import org.antlr.v4.runtime.tree.ParseTreeWalker;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -155,11 +156,30 @@ public class Main {
         JavaScriptParser parser = new JavaScriptParser(stream);
 
         // Parse the entire program
-        ParseTree tree = parser.program();
+        JavaScriptParser.ProgramContext tree = parser.program();
 
         // Print the parse tree
         printTree(tree, parser, "", true);
 
+        // Semantic Analysis
+        System.out.println("\n--- Semantic Analysis ---");
+
+        if (parser.getNumberOfSyntaxErrors() == 0) {
+
+            AsyncAwaitSemanticListener semanticAnalyzer = new AsyncAwaitSemanticListener();
+
+            ParseTreeWalker.DEFAULT.walk(semanticAnalyzer, tree);
+
+            if (semanticAnalyzer.hasErrors()) {
+                semanticAnalyzer.printErrors();
+            } else {
+                System.out.println("No semantic errors found.");
+            }
+
+        } else {
+            System.out.println(
+                    "Semantic Analysis skipped because syntax errors were found.");
+        }
     }
 
     public static void printTree(
