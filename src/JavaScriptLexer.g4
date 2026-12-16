@@ -87,9 +87,10 @@ EQUAL     : '=='-> pushMode(REGEX_ALLOWED_MODE);
 NOT_EQ    : '!='-> pushMode(REGEX_ALLOWED_MODE);
 LTE       : '<='-> pushMode(REGEX_ALLOWED_MODE);
 GTE       : '>=' -> pushMode(REGEX_ALLOWED_MODE);
-AND       : '&&' -> pushMode(REGEX_ALLOWED_MODE);
-OR        : '||' -> pushMode(REGEX_ALLOWED_MODE);
-INCREMENT : '++';
+AND : '&&' -> pushMode(REGEX_ALLOWED_MODE);
+OR  : '||' -> pushMode(REGEX_ALLOWED_MODE);
+BITWISE_AND : '&' -> pushMode(REGEX_ALLOWED_MODE);
+BITWISE_OR  : '|' -> pushMode(REGEX_ALLOWED_MODE);INCREMENT : '++';
 DECREMENT : '--';
 COLON : ':' -> pushMode(REGEX_ALLOWED_MODE);
 QUESTION : '?'-> pushMode(REGEX_ALLOWED_MODE);
@@ -202,10 +203,28 @@ fragment ESCAPE_SEQUENCE
       REGEX_MODE_WS
        : [ \t\r\n]+ -> skip
        ;
-          REGEX_MODE_POWER
-                  : '**' -> type(POWER), popMode
-                  ;
-REGEX_MODE_LET
+
+       REGEX_MODE_INCREMENT
+           : '++' -> type(INCREMENT), popMode
+           ;
+
+       REGEX_MODE_DECREMENT
+           : '--' -> type(DECREMENT), popMode
+           ;
+
+       REGEX_MODE_NOT
+           : '!' -> type(NOT), popMode
+           ;
+
+       REGEX_MODE_PLUS
+           : '+' -> type(PLUS), popMode
+           ;
+
+       REGEX_MODE_POWER
+       : '**' -> type(POWER), popMode
+       ;
+
+      REGEX_MODE_LET
        : 'let' -> type(LET), popMode
        ;
 
@@ -223,12 +242,9 @@ REGEX_MODE_LET
        REGEX_MODE_MINUS
            : '-' -> type(MINUS), popMode
            ;
-           REGEX_MODE_LBRACE
-               : '{' -> type(LBRACE), mode(DEFAULT_MODE)
-               ;
-REGEX_MODE_SEMI
-    : ';' -> type(SEMI), mode(DEFAULT_MODE)
-    ;
+
+       REGEX_MODE_RETURN : 'return' -> type(RETURN), popMode;
+
       REGEX_MODE_LITERAL
        : '/' RegexFirstChar RegexChar* '/' RegexFlags
          -> type( REGEX_LITERAL ), popMode
@@ -321,6 +337,10 @@ REGEX_MODE_SEMI
 
         REGEX_MODE_ELLIPSIS
             : '...' -> type(ELLIPSIS), popMode
+            ;
+
+        REGEX_MODE_NEW
+            : 'new' -> type(NEW), popMode
             ;
 
        REGEX_MODE_IDENTIFIER

@@ -539,299 +539,272 @@ async function run() {
     });
 }
 */
+// ========================================= */
 
-/* =========================================
-   1. Deep Recursive Higher-Order Function
-========================================= */
+// let counter = (function(initial) {
+//     let value = initial;
 
-function createRecursiveOperation(operation) {
-    function recursive(n, accumulator) {
-        return n <= 0
-            ? accumulator
-            : recursive(n - 1, operation(accumulator, n));
-    }
+//     return function(step) {
+//         return function() {
+//             value = value + step;
+//             return value;
+//         };
+//     };
+// })(0);
 
-    return function(initial, count) {
-        return recursive(count, initial);
-    };
-}
+// let increment = counter(2);
+// let firstValue = increment();
+// let secondValue = increment();
 
-function multiply(a, b) {
-    return a * b;
-}
 
-let factorialLike = createRecursiveOperation(multiply);
-let recursiveResult = factorialLike(1, 5);
+// /* =========================================
+//    3. Complex Arrow Function Composition
+// ========================================= */
 
+// let compose = (f, g) => (x) => f(g(x));
 
-/* =========================================
-   2. Nested Closures + IIFE
-========================================= */
+// let square = (x) => x * x;
+// let incrementValue = (x) => x + 1;
 
-let counter = (function(initial) {
-    let value = initial;
+// let composed = compose(square, incrementValue);
+// let composedResult = composed(5);
 
-    return function(step) {
-        return function() {
-            value = value + step;
-            return value;
-        };
-    };
-})(0);
 
-let increment = counter(2);
-let firstValue = increment();
-let secondValue = increment();
+// /* =========================================
+//    4. Arrow Function with Block Body
+// ========================================= */
 
+// let calculate = (a, b) => {
+//     let sum = a + b;
+//     let product = a * b;
 
-/* =========================================
-   3. Complex Arrow Function Composition
-========================================= */
+//     return sum + product;
+// };
 
-let compose = (f, g) => (x) => f(g(x));
 
-let square = (x) => x * x;
-let incrementValue = (x) => x + 1;
+// /* =========================================
+//    5. Default and Rest Parameters
+// ========================================= */
 
-let composed = compose(square, incrementValue);
-let composedResult = composed(5);
+// function configure(name = "Guest", ...options) {
+//     return name;
+// }
 
 
-/* =========================================
-   4. Arrow Function with Block Body
-========================================= */
+// /* =========================================
+//    6. Spread Arguments
+// ========================================= */
 
-let calculate = (a, b) => {
-    let sum = a + b;
-    let product = a * b;
+// function sum(a, b, c) {
+//     return a + b + c;
+// }
 
-    return sum + product;
-};
+// let numbers = [10, 20, 30];
+// let total = sum(...numbers);
 
 
-/* =========================================
-   5. Default and Rest Parameters
-========================================= */
+// /* =========================================
+//    7. Async Higher-Order Function
+// ========================================= */
 
-function configure(name = "Guest", ...options) {
-    return name;
-}
+// async function executeAsync(operation, value) {
+//     let result = await operation(value);
+//     return result;
+// }
 
+// let asyncResult = executeAsync(async (x) => {
+//     return x * 2;
+// }, 100);
 
-/* =========================================
-   6. Spread Arguments
-========================================= */
 
-function sum(a, b, c) {
-    return a + b + c;
-}
+// /* =========================================
+//    8. Async Arrow Function
+// ========================================= */
 
-let numbers = [10, 20, 30];
-let total = sum(...numbers);
+// let fetchUser = async (id) => {
+//     let user = await getUser(id);
+//     let profile = await getProfile(user);
 
+//     return profile;
+// };
 
-/* =========================================
-   7. Async Higher-Order Function
-========================================= */
 
-async function executeAsync(operation, value) {
-    let result = await operation(value);
-    return result;
-}
+// /* =========================================
+//    9. Async IIFE
+// ========================================= */
 
-let asyncResult = executeAsync(async (x) => {
-    return x * 2;
-}, 100);
+// let startup = (async function() {
+//     let config = await loadConfig();
+//     let database = await connectDatabase(config);
 
+//     return database;
+// })();
 
-/* =========================================
-   8. Async Arrow Function
-========================================= */
 
-let fetchUser = async (id) => {
-    let user = await getUser(id);
-    let profile = await getProfile(user);
+// /* =========================================
+//    10. Generator with Delegation and Recursion
+// ========================================= */
 
-    return profile;
-};
+// function* recursiveGenerator(n) {
+//     if (n <= 0) {
+//         yield 0;
+//         return;
+//     }
 
+//     yield n;
+//     yield* recursiveGenerator(n - 1);
+// }
 
-/* =========================================
-   9. Async IIFE
-========================================= */
 
-let startup = (async function() {
-    let config = await loadConfig();
-    let database = await connectDatabase(config);
+// /* =========================================
+//    11. Anonymous Generator Function
+// ========================================= */
 
-    return database;
-})();
+// let generator = function* (start) {
+//     yield start;
+//     yield start + 1;
+//     yield start + 2;
+// };
 
 
-/* =========================================
-   10. Generator with Delegation and Recursion
-========================================= */
+// /* =========================================
+//    12. Generator Returning a Function
+// ========================================= */
 
-function* recursiveGenerator(n) {
-    if (n <= 0) {
-        yield 0;
-        return;
-    }
+// function* createGenerator() {
+//     let value = yield 10;
 
-    yield n;
-    yield* recursiveGenerator(n - 1);
-}
+//     return function(multiplier) {
+//         return value * multiplier;
+//     };
+// }
 
 
-/* =========================================
-   11. Anonymous Generator Function
-========================================= */
+// /* =========================================
+//    13. Deeply Chained Function Calls
+// ========================================= */
 
-let generator = function* (start) {
-    yield start;
-    yield start + 1;
-    yield start + 2;
-};
+// let result = system
+//     .getService()
+//     .getEngine()
+//     .calculate(10, 20)
+//     .format()
+//     .toString();
 
 
-/* =========================================
-   12. Generator Returning a Function
-========================================= */
+// /* =========================================
+//    14. Callback with Multiple Nested Functions
+// ========================================= */
 
-function* createGenerator() {
-    let value = yield 10;
+// function process(data, callback) {
+//     function transform(value) {
+//         return value * 2;
+//     }
 
-    return function(multiplier) {
-        return value * multiplier;
-    };
-}
+//     return callback(transform(data));
+// }
 
+// let processed = process(10, function(value) {
+//     return function(multiplier) {
+//         return value * multiplier;
+//     }(5);
+// });
 
-/* =========================================
-   13. Deeply Chained Function Calls
-========================================= */
 
-let result = system
-    .getService()
-    .getEngine()
-    .calculate(10, 20)
-    .format()
-    .toString();
+// /* =========================================
+//    15. Complex Operator Precedence
+// ========================================= */
 
+// function evaluate(a, b, c, d) {
+//     let result = a + b * c ** 2 - d / 2;
 
-/* =========================================
-   14. Callback with Multiple Nested Functions
-========================================= */
+//     let condition =
+//         result > 10 &&
+//         a !== b ||
+//         c === d;
 
-function process(data, callback) {
-    function transform(value) {
-        return value * 2;
-    }
+//     return condition
+//         ? result ** 2
+//         : result / 2;
+// }
 
-    return callback(transform(data));
-}
 
-let processed = process(10, function(value) {
-    return function(multiplier) {
-        return value * multiplier;
-    }(5);
-});
+// /* =========================================
+//    16. Function with Conditional Expressions
+// ========================================= */
 
+// function classify(value) {
+//     return value > 100
+//         ? value > 500
+//             ? "High"
+//             : "Medium"
+//         : "Low";
+// }
 
-/* =========================================
-   15. Complex Operator Precedence
-========================================= */
 
-function evaluate(a, b, c, d) {
-    let result = a + b * c ** 2 - d / 2;
+// /* =========================================
+//    17. Nested Async + Callback + Closure
+// ========================================= */
 
-    let condition =
-        result > 10 &&
-        a !== b ||
-        c === d;
+// async function createProcessor(initialValue) {
+//     let current = initialValue;
 
-    return condition
-        ? result ** 2
-        : result / 2;
-}
+//     return async function(callback) {
+//         let data = await getData();
 
+//         current = callback(data, current);
 
-/* =========================================
-   16. Function with Conditional Expressions
-========================================= */
+//         return current;
+//     };
+// }
 
-function classify(value) {
-    return value > 100
-        ? value > 500
-            ? "High"
-            : "Medium"
-        : "Low";
-}
 
+// /* =========================================
+//    18. Arrow Function Returning Object
+// ========================================= */
 
-/* =========================================
-   17. Nested Async + Callback + Closure
-========================================= */
+// let createUser = (name, age) => ({
+//     name: name,
+//     age: age
+// });
 
-async function createProcessor(initialValue) {
-    let current = initialValue;
 
-    return async function(callback) {
-        let data = await getData();
+// /* =========================================
+//    19. Function with Template Literal
+// ========================================= */
 
-        current = callback(data, current);
+// function generateMessage(name, score) {
+//     return `User ${name} achieved ${score}`;
+// }
 
-        return current;
-    };
-}
 
+// /* =========================================
+//    20. Ultimate Mixed Function Composition
+// ========================================= */
 
-/* =========================================
-   18. Arrow Function Returning Object
-========================================= */
+// async function main(initialValue) {
+//     let transformer = (x) => x * 2;
 
-let createUser = (name, age) => ({
-    name: name,
-    age: age
-});
+//     let processor = async function(callback, value) {
+//         let data = await getData(value);
 
+//         return callback(data);
+//     };
 
-/* =========================================
-   19. Function with Template Literal
-========================================= */
+//     let generator = function*(value) {
+//         yield value;
+//         yield transformer(value);
+//     };
 
-function generateMessage(name, score) {
-    return `User ${name} achieved ${score}`;
-}
+//     let result = await processor(
+//         transformer,
+//         initialValue
+//     );
 
-
-/* =========================================
-   20. Ultimate Mixed Function Composition
-========================================= */
-
-async function main(initialValue) {
-    let transformer = (x) => x * 2;
-
-    let processor = async function(callback, value) {
-        let data = await getData(value);
-
-        return callback(data);
-    };
-
-    let generator = function*(value) {
-        yield value;
-        yield transformer(value);
-    };
-
-    let result = await processor(
-        transformer,
-        initialValue
-    );
-
-    return result > 100
-        ? [...generator(result)]
-        : result;
-}
+//     return result > 100
+//         ? [...generator(result)]
+//         : result;
+// }
 //------------block--------------------
 // {
 //     let x = 10, y = 20;
@@ -896,3 +869,421 @@ async function main(initialValue) {
 //         a = 0;
 //         break;
 // }
+
+
+let res=5&4
+let re=5|4
+let x = new Error("x");
+let y = new Date();
+new error("x")
+new Date
+student instanceof person;
+
+let name = "Reem";
+let n = 'reem';
+let a = 'It\'s a "beautiful" day';
+let b = "It's a beautiful day";
+let message = "abc \
+cd";
+let message2 = 'compile \
+compiler';
+let message3 = "";
+let message4 = '"';
+
+let hex1 = 0xFF;
+let hex2 = 0x10;
+let oct1 = 0o17;
+let oct2 = 0o70;
+let bin1 = 0b101;
+let bin2 = 0b1101;
+
+let float1 = 12.5;
+let float2 = .75;
+let float3 = 10e3;
+let float4 = 2.5e-2;
+
+let dec1 = 123;
+let dec2 = 500;
+let num1 = 1_000;
+let num2 = 123_256_789;
+let num3 = 12_000.50;
+let num4 = 0xff_ff;
+let num5 = 0b1010_1010;
+let num6 = 0o7_4;
+
+let big1 = 123n;
+let big2 = 999999999999999n;
+let big3 = 0xFFn;
+let big4 = 0b1010n;
+let big5 = 0o77n;
+
+let regex1 = /abc/;
+let division1 = 10 / 2;
+let regex2 = /abc/gi;
+let regex3 = /[a-z]+/i;
+let regex4 = /\d+/g;
+
+let regex5 = /abc/z;
+let regex6 = /abc/gg;
+let regex7 = /abc/ii;
+let regex8 = /abc/uv;
+
+let regexA = foo + /abc/;
+let regexB = foo - /abs/;
+let regexC = foo++ / 2;
+let regexD = foo * /abc/;
+let regexE = foo - 9;
+let regexF = foo + bar;
+let regexG = foo / 2;
+let regexH = foo / /abc/;
+let regexI = foo % /abc/;
+let regexJ = foo ** /abc/;
+let regexK = foo ** 2;
+
+let logicalA = foo + true;
+let logicalB = foo + null;
+let logicalC = foo + (bar);
+let logicalD = foo + ((bar));
+let logicalE = foo + (true);
+let logicalF = foo + (bar + 5);
+let logicalG = foo + (bar / 2);
+
+let assignA = foo += /abc/;
+let assignB = foo /= 2;
+let assignC = foo -= 5;
+foo -= /abc/;
+foo *= /xyz/;
+foo /= 2;
+foo %= /test/;
+
+const regexFunction = () => /abc/;
+
+let conditionalA = condition ? foo : /abc/;
+let conditionalB = condition ? /abc/ : /xyz/;
+
+let templateA = `Hello
+How are you?
+Welcome`;
+
+let templateB = `Hello ${user}`;
+let templateC = `Result: ${foo({a: 10})}`;
+let templateD = `Price: $100`;
+let templateE = `Hello ${Welcome} ${user}`;
+
+this.name + 5;
+-x;
+typeof student.name;
+student++;
+student--;
+++student;
+--student;
+
+a * b ** c;
+a + b * c;
+a - b - c;
+a / b / c;
+
+(a + b) / c;
+(a + b) * c;
+a * (b + c);
+((a + b));
+
+a < b;
+a > b;
+a <= b;
+a >= b;
+a == b;
+a != b;
+a === b;
+a !== b;
+
+a && b;
+a || b;
+a && b || c;
+a || b && c;
+
+a ? b : c;
+age >= 18 ? a : b;
+a ? b : c ? d : e;
+
+a = b;
+a = b = c;
+a += 5;
+a -= 2;
+a *= 3;
+a /= 2;
+a %= 4;
+
+a + b * c - d / e;
+a > b && c < d;
+!a && b || c;
+(a + b) * (c - d);
+a + b > c * d && x != y;
+
+function greet(name) {
+    return name;
+}
+
+function calculate(a, b, c) {
+    let result = a + b * c;
+    return result;
+}
+
+function factorial(n) {
+    return n <= 1 ? 1 : n * factorial(n - 1);
+}
+
+function outer(a) {
+    function middle(b) {
+        function inner(c) {
+            return a + b + c;
+        }
+        return inner(5);
+    }
+    return middle(10);
+}
+
+let multiply = function(a, b) {
+    return a * b;
+};
+
+let iifeResult = (function(value) {
+    return value;
+})("Hello");
+
+function execute(operation, a, b) {
+    return operation(a, b);
+}
+
+function add(x, y) {
+    return x + y;
+}
+
+let total = execute(add, 10, 20);
+
+function processData(callback) {
+    let value = 100;
+    return callback(value);
+}
+
+let processed = processData(function(x) {
+    return x * 2;
+});
+
+function createMultiplier(factor) {
+    return function(number) {
+        return number * factor;
+    };
+}
+
+let double = createMultiplier(2);
+let doubledValue = double(10);
+
+async function fetchData() {
+    let response = await getData();
+    let processedData = await processData(response);
+    return processedData;
+}
+
+let loadData = async function(url) {
+    let response = await getData(url);
+    return response;
+};
+
+function* generateNumbers() {
+    yield 1;
+    yield 2;
+    yield 3;
+    return 4;
+}
+
+function* firstGenerator() {
+    yield 10;
+    yield 20;
+}
+
+function* secondGenerator() {
+    yield* firstGenerator();
+    yield 30;
+}
+
+function* valueGenerator() {
+    let value = yield 100;
+    return value;
+}
+
+function calculateResult(a, b) {
+    return calculator.operations.add(a, b);
+}
+
+let finalResult = calculateResult(5, 10);
+
+
+function createOperation(operator) {
+    return function(a, b) {
+        return operator(a, b);
+    };
+}
+
+function addition(x, y) {
+    return x + y;
+}
+let operation = createOperation(addition);
+let operationResult = operation(10, 20);
+
+let multiplier = (function(factor) {
+    return function(number) {
+        return number * factor;
+    };
+})(5);
+
+let multiplierResult = multiplier(10);
+
+function process(operation, callback, value) {
+    let result = operation(value);
+    return callback(result);
+}
+
+let finalValue = process(
+    function(x) {
+        return x * 2;
+    },
+    function(x) {
+        return x + 10;
+    },
+    5
+);
+
+function evaluate(a, b, c, d) {
+    let result = a + b * c - d / 2;
+    let condition = result > 10 && a != b || c == d;
+    return condition ? result ** 2 : result;
+}
+
+function getCalculator() {
+    return calculator.operations.add;
+}
+
+function executeCalculation(a, b) {
+    return getCalculator()(a, b);
+}
+
+async function loadUserData(id) {
+    let user = await getUser(id);
+    let profile = await getProfile(user);
+    let settings = await getSettings(profile);
+    return settings;
+}
+
+function* generateValues(start) {
+    function nextValue(value) {
+        return value + 1;
+    }
+
+    yield start;
+    yield nextValue(start);
+    yield nextValue(nextValue(start));
+    return start;
+}
+
+function* sourceGenerator() {
+    yield 10;
+    yield 20;
+}
+
+function* mainGenerator() {
+    let first = yield* sourceGenerator();
+    let second = yield 30;
+    return first + second;
+}
+
+let complex = function(a) {
+    return function(b) {
+        return function(c) {
+            return a + b * c;
+        };
+    };
+};
+
+let complexResult = complex(2)(3)(4);
+
+let sayHi = () => "Hi";
+let addNumbers = (a, b) => a + b;
+let square = x => x * x;
+
+let showMessage = () => {
+    return "Welcome";
+};
+
+let asyncArrow = async () => {
+    return "Done";
+};
+
+let compose = (f, g) => (x) => f(g(x));
+let composed = compose(square, addNumbers);
+
+let createUser = (userName, userAge) => ({
+    name: userName,
+    age: userAge
+});
+
+let generatedMessage = `User ${name} achieved ${95}`;
+
+let mark = 85;
+
+if (mark >= 90) {
+    let grade = "A";
+} else if (mark >= 70) {
+    let grade = "B";
+} else {
+    let grade = "C";
+}
+
+if (age > 18) {
+    let adult = true;
+}
+
+if (mark >= 50) {
+    if (mark >= 80) {
+        let evaluation = "Good";
+    } else {
+        let evaluation = "Pass";
+    }
+} else {
+    let evaluation = "Fail";
+}
+
+for (let i = 0; i < 5; i++) {
+    let current = i;
+}
+
+let j = 0;
+
+while (j < 3) {
+    j++;
+}
+
+let k = 0;
+
+do {
+    k++;
+} while (k < 3);
+
+for (let item of numbers) {
+    let currentItem = item;
+}
+
+for (let index in student) {
+    let currentIndex = index;
+}
+
+switch (age) {
+    case 18:
+        let category = "Young";
+        break;
+    case 20:
+        let category2 = "Adult";
+        break;
+    default:
+        let category3 = "Other";
+}

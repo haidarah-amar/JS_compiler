@@ -4,6 +4,8 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import org.antlr.v4.runtime.ParserRuleContext;
+import org.antlr.v4.runtime.tree.TerminalNode;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -111,7 +113,6 @@ public class Main {
                                 + " [Unexpected character: " + token.getText() + "]");
 
             } else {
-
                 String type = JavaScriptLexer.VOCABULARY
                         .getSymbolicName(token.getType());
                 System.out.println(
@@ -157,7 +158,37 @@ public class Main {
         ParseTree tree = parser.program();
 
         // Print the parse tree
-        System.out.println(tree.toStringTree(parser));
+        printTree(tree, parser, "", true);
 
+    }
+
+    public static void printTree(
+            ParseTree tree,
+            JavaScriptParser parser,
+            String indent,
+            boolean last) {
+
+        String nodeName;
+
+        if (tree instanceof ParserRuleContext ctx) {
+            nodeName = parser.getRuleNames()[ctx.getRuleIndex()];
+        } else if (tree instanceof TerminalNode) {
+            nodeName = tree.getText();
+        } else {
+            nodeName = tree.getText();
+        }
+
+        System.out.println(
+                indent + (last ? "└── " : "├── ") + nodeName);
+
+        String newIndent = indent + (last ? "    " : "│   ");
+
+        for (int i = 0; i < tree.getChildCount(); i++) {
+            printTree(
+                    tree.getChild(i),
+                    parser,
+                    newIndent,
+                    i == tree.getChildCount() - 1);
+        }
     }
 }

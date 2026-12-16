@@ -7,6 +7,7 @@ options {
         ;
         statement
             : block
+            |functionDeclaration
             | variableDeclarationList SEMI?
             | returnStatement
             | expression SEMI?
@@ -18,11 +19,10 @@ options {
             | forInStatement
             | forOfStatement
             | breakStatement
-            | continueStatement|
-            functionDeclaration
-                    | variableDeclaration SEMI
-                    | expression SEMI
-                    |functionBody
+            | continueStatement
+            | variableDeclaration SEMI
+            | expression SEMI
+            |functionBody
             ;
             returnStatement
                 : RETURN expression? SEMI?
@@ -142,11 +142,14 @@ expression
 
     | expression INCREMENT
     | expression DECREMENT
+    | INCREMENT expression
+    | DECREMENT expression
 
     | NOT expression
     | MINUS expression
     | TYPEOF expression
     |PLUS expression
+    |NEW expression
 
 
 
@@ -160,15 +163,17 @@ expression
     | expression LESS_THAN expression
     | expression GTE expression
     | expression LTE expression
+    | expression INSTANCEOF expression
 
     | expression EQUAL expression
     | expression NOT_EQ expression
     | expression STRICT_EQ expression
     | expression STRICT_NEQ expression
 
+    | expression BITWISE_AND expression
+    | expression BITWISE_OR expression
 
     | expression AND expression
-
     | expression OR expression
 
     | <assoc=right> expression QUESTION expression COLON expression
@@ -210,11 +215,20 @@ functionBody
     ;
 
 functionBodyStatement
-    : RETURN expression? SEMI
-    | variableDeclaration SEMI
+    : RETURN expression? SEMI?
+    | variableDeclarationList SEMI?
     | functionDeclaration
     | ifStatement
-    | expression SEMI
+    | whileStatement
+    | doWhileStatement
+    | forStatement
+    | switchStatement
+    | forInStatement
+    | forOfStatement
+    | breakStatement
+    | continueStatement
+    | block
+    | expression SEMI?
     ;
 
 //ifStatement
